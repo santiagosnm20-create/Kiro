@@ -1,0 +1,260 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { methods, getMethod } from '../../data/methods';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return methods.map((method) => ({
+    params: { slug: method.slug },
+    props: { method },
+  }));
+}
+
+const { method } = Astro.props;
+
+// Cafes que recomiendan este metodo (maximo 6)
+const matchingCoffees = products
+  .filter((p) => p.recommendedMethods.includes(method.slug))
+  .slice(0, 6);
+
+function renderBeans(count: number): string {
+  return '&#9749;'.repeat(count) + '<span class="opacity-30">' + '&#9749;'.repeat(5 - count) + '</span>';
+}
+
+const specs = [
+  { label: 'Tiempo', value: method.time, icon: 'clock' },
+  { label: 'Molienda', value: method.grind, icon: 'grind' },
+  { label: 'Ratio', value: method.ratio, icon: 'scale' },
+  { label: 'Temperatura', value: method.temp, icon: 'temp' },
+  { label: 'Rendimiento', value: method.yield, icon: 'cup' },
+];
+---
+
+<Layout
+  title={`${method.name} | Guia de preparacion | OriCoffee`}
+  description={`Aprende a preparar cafe con el metodo ${method.name}. Guia paso a paso, equipo necesario, ratios y consejos profesionales de OriCoffee.`}
+>
+  <Navbar />
+
+  <!-- Hero del metodo -->
+  <header class="relative h-[70vh] min-h-[520px] flex items-end overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src={method.heroImage}
+        alt={`Metodo de preparacion ${method.name}`}
+        class="w-full h-full object-cover"
+        loading="eager"
+        width="1600"
+        height="900"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso-900 via-espresso-900/60 to-espresso-900/40"></div>
+    </div>
+
+    <div class="container-custom mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pb-16">
+      <a href="/#metodos" class="inline-flex items-center gap-2 text-cream-200/80 hover:text-amber-warm transition-colors mb-6 text-sm" data-aos="fade-up">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Volver a metodos
+      </a>
+      <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block" data-aos="fade-up">El Arte del Filtrado</span>
+      <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl text-cream-50 font-bold mb-4" data-aos="fade-up" data-aos-delay="100">
+        {method.name}
+      </h1>
+      <p class="text-cream-200/90 text-lg md:text-xl max-w-2xl" data-aos="fade-up" data-aos-delay="200">
+        {method.tagline}
+      </p>
+      <div class="flex items-center gap-3 mt-6" data-aos="fade-up" data-aos-delay="300">
+        <span class="text-xs text-cream-200/60 uppercase tracking-wide">Dificultad</span>
+        <div class="flex gap-1 text-amber-warm text-lg" set:html={renderBeans(method.difficulty)} />
+      </div>
+    </div>
+  </header>
+
+  <!-- Specs bar -->
+  <section class="bg-espresso-800 border-b border-cream-100/10">
+    <div class="container-custom mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-5 divide-x divide-cream-100/10">
+        {specs.map((spec) => (
+          <div class="py-6 px-4 text-center">
+            <p class="text-amber-warm text-xs uppercase tracking-wide mb-1">{spec.label}</p>
+            <p class="text-cream-50 font-semibold text-sm md:text-base">{spec.value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section-padding bg-cream-50">
+    <div class="container-custom mx-auto">
+      <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+        <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-6">Sobre este metodo</h2>
+        <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mb-8"></div>
+        <p class="text-espresso-700 text-lg leading-relaxed">{method.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo necesario -->
+  <section class="section-padding bg-cream-100/50">
+    <div class="container-custom mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div data-aos="fade-right">
+          <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Lo que necesitas</span>
+          <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-8">Equipo e ingredientes</h2>
+          <ul class="space-y-4">
+            {method.equipment.map((item, i) => (
+              <li class="flex items-start gap-3" data-aos="fade-up" data-aos-delay={String(i * 60)}>
+                <span class="w-8 h-8 bg-amber-warm/15 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-amber-warm" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </span>
+                <span class="text-espresso-800">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="relative" data-aos="fade-left">
+          <div class="rounded-2xl overflow-hidden shadow-2xl">
+            <img
+              src={method.image}
+              alt={`Equipo para ${method.name}`}
+              class="w-full h-[480px] object-cover"
+              loading="lazy"
+              width="800"
+              height="600"
+            />
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-amber-warm/30 rounded-2xl -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section class="section-padding bg-espresso-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-10 right-10 w-40 h-40 border border-cream-100 rounded-full"></div>
+      <div class="absolute bottom-20 left-1/4 w-60 h-60 border border-cream-100 rounded-full"></div>
+    </div>
+    <div class="container-custom mx-auto relative">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Paso a paso</span>
+        <h2 class="font-heading text-3xl md:text-5xl text-cream-50 font-bold mb-4">Guia de preparacion</h2>
+        <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        {method.steps.map((step, i) => (
+          <div class="flex gap-6 group" data-aos="fade-up" data-aos-delay={String(i * 80)}>
+            <!-- Numero + linea -->
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-full bg-amber-warm text-espresso-900 font-heading font-bold text-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                {i + 1}
+              </div>
+              {i < method.steps.length - 1 && (
+                <div class="w-0.5 flex-1 bg-cream-100/15 my-2"></div>
+              )}
+            </div>
+            <!-- Contenido -->
+            <div class="pb-10">
+              <h3 class="font-heading text-xl md:text-2xl text-cream-50 font-semibold mb-2">{step.title}</h3>
+              <p class="text-cream-200/70 leading-relaxed">{step.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section class="section-padding bg-cream-50">
+    <div class="container-custom mx-auto">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Consejos de barista</span>
+        <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-4">Tips profesionales</h2>
+        <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        {method.tips.map((tip, i) => (
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-cream-200/50 card-hover" data-aos="fade-up" data-aos-delay={String(i * 100)}>
+            <div class="w-10 h-10 bg-amber-warm/15 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-amber-warm" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.001z"/>
+              </svg>
+            </div>
+            <p class="text-espresso-700 leading-relaxed text-sm">{tip}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Historia -->
+      <div class="max-w-3xl mx-auto mt-16 bg-espresso-800 rounded-2xl p-8 md:p-10 text-center" data-aos="fade-up">
+        <span class="text-amber-warm font-body text-xs uppercase tracking-[0.2em] mb-3 block">Un poco de historia</span>
+        <p class="text-cream-200/80 leading-relaxed">{method.history}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafes recomendados -->
+  {matchingCoffees.length > 0 && (
+    <section class="section-padding bg-cream-100/50">
+      <div class="container-custom mx-auto">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Maridaje perfecto</span>
+          <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-4">Cafes ideales para este metodo</h2>
+          <p class="text-espresso-600 max-w-2xl mx-auto">{method.recommendedFor}</p>
+          <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mt-6"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {matchingCoffees.map((coffee, i) => (
+            <a
+              href={`/cafes/${coffee.slug}`}
+              class="group card-hover bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-cream-200/50 block"
+              data-aos="fade-up"
+              data-aos-delay={String(i * 100)}
+            >
+              <div class="relative h-48 overflow-hidden flex items-center justify-center bg-gradient-to-br from-cream-100 to-cream-200/60 p-4">
+                <img src={coffee.image} alt={`Cafe ${coffee.name}`} class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" loading="lazy" width="400" height="500" />
+                <div class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-espresso-900 text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                  <span>{coffee.flag}</span><span>{coffee.region}</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-lg text-espresso-900 font-semibold mb-1 group-hover:text-amber-dark transition-colors">{coffee.name}</h3>
+                <p class="text-espresso-600 text-sm mb-3">{coffee.notes}</p>
+                <div class="flex items-center justify-between pt-3 border-t border-cream-200">
+                  <span class="font-heading font-bold text-espresso-900">{coffee.price}</span>
+                  <span class="text-amber-dark text-sm font-semibold inline-flex items-center gap-1">Ver cafe
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA final -->
+  <section class="bg-espresso-900 py-16">
+    <div class="container-custom mx-auto px-4 text-center" data-aos="fade-up">
+      <h2 class="font-heading text-2xl md:text-3xl text-cream-50 font-bold mb-4">Explora otros metodos de filtrado</h2>
+      <p class="text-cream-200/70 mb-8 max-w-xl mx-auto">Cada metodo revela una faceta distinta del mismo grano. Descubre cual se adapta mejor a tu ritual diario.</p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        {methods.filter((m) => m.slug !== method.slug).map((m) => (
+          <a href={`/metodos/${m.slug}`} class="px-5 py-2.5 rounded-full border border-cream-100/20 text-cream-100 text-sm hover:bg-amber-warm hover:text-espresso-900 hover:border-amber-warm transition-all duration-300">
+            {m.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
