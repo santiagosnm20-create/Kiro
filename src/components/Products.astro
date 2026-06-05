@@ -1,77 +1,5 @@
 ---
-const products = [
-  {
-    name: 'Etiopia Yirgacheffe',
-    origin: 'Etiopia',
-    flag: '🇪🇹',
-    notes: 'Jazmin, durazno, bergamota',
-    roast: 1,
-    roastLabel: 'Ligero',
-    price: '$18.500',
-    image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&q=80',
-    badge: 'Favorito',
-  },
-  {
-    name: 'Colombia Huila',
-    origin: 'Colombia',
-    flag: '🇨🇴',
-    notes: 'Caramelo, naranja, chocolate',
-    roast: 2,
-    roastLabel: 'Medio',
-    price: '$16.900',
-    image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=500&q=80',
-    badge: null,
-  },
-  {
-    name: 'Guatemala Antigua',
-    origin: 'Guatemala',
-    flag: '🇬🇹',
-    notes: 'Cacao, nuez, manzana verde',
-    roast: 3,
-    roastLabel: 'Medio-Oscuro',
-    price: '$17.200',
-    image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=500&q=80',
-    badge: 'Nuevo',
-  },
-  {
-    name: 'Kenya AA Nyeri',
-    origin: 'Kenya',
-    flag: '🇰🇪',
-    notes: 'Grosella negra, tomate, limon',
-    roast: 1,
-    roastLabel: 'Ligero',
-    price: '$21.000',
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=500&q=80',
-    badge: 'Premium',
-  },
-  {
-    name: 'Brasil Cerrado',
-    origin: 'Brasil',
-    flag: '🇧🇷',
-    notes: 'Nuez, chocolate con leche, dulce',
-    roast: 2,
-    roastLabel: 'Medio',
-    price: '$14.500',
-    image: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=500&q=80',
-    badge: null,
-  },
-  {
-    name: 'Costa Rica Tarrazu',
-    origin: 'Costa Rica',
-    flag: '🇨🇷',
-    notes: 'Miel, ciruela, almendra',
-    roast: 2,
-    roastLabel: 'Medio',
-    price: '$19.800',
-    image: 'https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=500&q=80',
-    badge: 'Edicion Limitada',
-  },
-];
-
-function renderRoastLevel(level: number) {
-  const levels = ['Ligero', 'Medio', 'Medio-Oscuro', 'Oscuro'];
-  return levels[level - 1] || 'Medio';
-}
+import { products } from '../data/products';
 ---
 
 <section id="productos" class="section-padding bg-cream-50 relative overflow-hidden">
@@ -81,13 +9,13 @@ function renderRoastLevel(level: number) {
   <div class="container-custom mx-auto relative">
     <!-- Section Header -->
     <div class="text-center mb-16" data-aos="fade-up">
-      <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Seleccion Premium</span>
+      <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Seleccion Be Critical Coffee</span>
       <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl text-espresso-900 font-bold mb-6">
         Nuestros Cafes
       </h2>
       <p class="text-espresso-600 text-lg max-w-2xl mx-auto leading-relaxed">
-        Granos de origen unico, tostados con precision para resaltar sus caracteristicas naturales.
-        Cada bolsa cuenta la historia de su terroir.
+        Granos de especialidad 100% colombianos con puntaje SCA superior a 82, seleccionados con criterio
+        medico y cientifico. Haz clic en cualquier cafe para conocer su historia, origen y proceso.
       </p>
       <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mt-8"></div>
     </div>
@@ -95,11 +23,13 @@ function renderRoastLevel(level: number) {
     <!-- Products Grid -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {products.map((product, index) => (
-        <div
-          class="group card-hover bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-cream-200/50"
+        <a
+          href={`/cafes/${product.slug}`}
+          class="group card-hover bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-cream-200/50 block"
           data-aos="fade-up"
           data-aos-delay={String(index * 100)}
           data-aos-duration="800"
+          aria-label={`Ver detalles del cafe ${product.name}`}
         >
           <!-- Image -->
           <div class="relative h-52 overflow-hidden bg-cream-100">
@@ -108,8 +38,8 @@ function renderRoastLevel(level: number) {
               alt={`Cafe ${product.name}`}
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
-              width="500"
-              height="333"
+              width="800"
+              height="600"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
@@ -119,10 +49,15 @@ function renderRoastLevel(level: number) {
               </div>
             )}
 
+            <!-- SCA score badge -->
+            <div class="absolute top-3 right-3 bg-amber-warm/90 backdrop-blur-sm text-espresso-900 text-xs font-bold px-3 py-1 rounded-full">
+              SCA {product.scaScore}
+            </div>
+
             <!-- Origin badge -->
             <div class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-espresso-900 text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5">
               <span>{product.flag}</span>
-              <span>{product.origin}</span>
+              <span>{product.region}</span>
             </div>
           </div>
 
@@ -140,28 +75,44 @@ function renderRoastLevel(level: number) {
               <p class="text-espresso-600 text-sm">{product.notes}</p>
             </div>
 
-            <!-- Roast Level -->
-            <div class="flex items-center gap-2 mb-4">
-              <span class="text-xs text-espresso-500 font-medium uppercase tracking-wide">Tueste:</span>
-              <div class="flex gap-1">
-                {[1, 2, 3, 4].map((level) => (
-                  <div class={`w-3 h-3 rounded-full border ${level <= product.roast ? 'bg-espresso-700 border-espresso-700' : 'bg-cream-100 border-cream-300'}`}></div>
-                ))}
+            <!-- Process + Roast Level -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-espresso-500 font-medium uppercase tracking-wide">Tueste:</span>
+                <div class="flex gap-1">
+                  {[1, 2, 3, 4].map((level) => (
+                    <div class={`w-3 h-3 rounded-full border ${level <= product.roast ? 'bg-espresso-700 border-espresso-700' : 'bg-cream-100 border-cream-300'}`}></div>
+                  ))}
+                </div>
               </div>
-              <span class="text-xs text-espresso-500">{product.roastLabel}</span>
+              <span class="text-xs text-espresso-500 bg-cream-100 px-2 py-1 rounded-full">{product.process}</span>
             </div>
 
             <!-- Price and CTA -->
             <div class="flex items-center justify-between pt-4 border-t border-cream-200">
-              <span class="text-xl font-heading font-bold text-espresso-900">{product.price}</span>
-              <button class="bg-amber-warm/10 text-amber-dark font-semibold text-sm px-4 py-2 rounded-full
-                           hover:bg-amber-warm hover:text-espresso-900 transition-all duration-300">
+              <div>
+                <span class="text-xl font-heading font-bold text-espresso-900">{product.price}</span>
+                <span class="block text-xs text-espresso-500">{product.weight}</span>
+              </div>
+              <span class="bg-amber-warm/10 text-amber-dark font-semibold text-sm px-4 py-2 rounded-full
+                           group-hover:bg-amber-warm group-hover:text-espresso-900 transition-all duration-300 inline-flex items-center gap-1">
                 Ver Mas
-              </button>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </span>
             </div>
           </div>
-        </div>
+        </a>
       ))}
+    </div>
+
+    <!-- Brand note -->
+    <div class="text-center mt-12" data-aos="fade-up">
+      <p class="text-espresso-500 text-sm max-w-2xl mx-auto">
+        Cafe de origen colombiano por Be Critical Coffee, una marca creada por medicos apasionados por el cafe,
+        con enfoque en salud, ciencia y calidad de especialidad.
+      </p>
     </div>
   </div>
 </section>

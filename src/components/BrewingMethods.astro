@@ -1,60 +1,5 @@
 ---
-const methods = [
-  {
-    name: 'V60 Pour Over',
-    time: '3-4 min',
-    grind: 'Medio-Fino',
-    difficulty: 3,
-    description: 'El metodo preferido de los baristas. Produce una taza limpia y brillante que resalta las notas florales y afrutadas del cafe de origen.',
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80',
-    detail: 'Agua a 93C, ratio 1:15',
-  },
-  {
-    name: 'Chemex',
-    time: '4-5 min',
-    grind: 'Medio-Grueso',
-    difficulty: 2,
-    description: 'Elegancia en su forma mas pura. El filtro grueso produce un cafe sedoso y delicado, perfecto para apreciar cafes de alta calidad.',
-    image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80',
-    detail: 'Agua a 92C, ratio 1:16',
-  },
-  {
-    name: 'AeroPress',
-    time: '1-2 min',
-    grind: 'Fino-Medio',
-    difficulty: 2,
-    description: 'Versatilidad incomparable. Desde un espresso concentrado hasta un cold brew rapido, el AeroPress se adapta a tu gusto.',
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=600&q=80',
-    detail: 'Agua a 85-95C, ratio 1:12',
-  },
-  {
-    name: 'French Press',
-    time: '4 min',
-    grind: 'Grueso',
-    difficulty: 1,
-    description: 'El clasico por excelencia. Inmersion total que produce un cafe con cuerpo robusto y textura aterciopelada con aceites naturales.',
-    image: 'https://images.unsplash.com/photo-1572119865084-43c285814d63?w=600&q=80',
-    detail: 'Agua a 96C, ratio 1:14',
-  },
-  {
-    name: 'Sifon',
-    time: '5-6 min',
-    grind: 'Medio',
-    difficulty: 5,
-    description: 'Ciencia y arte unidos. Este metodo teatral utiliza la presion del vapor para crear un cafe excepcionalmente limpio y aromatico.',
-    image: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80',
-    detail: 'Agua a 94C, ratio 1:15',
-  },
-  {
-    name: 'Cold Brew',
-    time: '12-24 hrs',
-    grind: 'Extra Grueso',
-    difficulty: 1,
-    description: 'Paciencia recompensada. La extraccion en frio produce un concentrado suave, dulce y con baja acidez, ideal para los dias calurosos.',
-    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80',
-    detail: 'Agua fria, ratio 1:8',
-  },
-];
+import { methods } from '../data/methods';
 
 function renderBeans(count: number): string {
   return '&#9749;'.repeat(count) + '<span class="opacity-30">' + '&#9749;'.repeat(5 - count) + '</span>';
@@ -77,8 +22,8 @@ function renderBeans(count: number): string {
         Metodos de Preparacion
       </h2>
       <p class="text-cream-200/80 text-lg max-w-2xl mx-auto leading-relaxed">
-        Cada metodo es un viaje diferente. Exploramos las tecnicas artesanales que transforman
-        granos excepcionales en experiencias sensoriales unicas.
+        Cada metodo es un viaje diferente. Haz clic en cualquiera para ver la guia completa paso a paso
+        que transforma granos excepcionales en experiencias sensoriales unicas.
       </p>
       <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mt-8"></div>
     </div>
@@ -86,12 +31,14 @@ function renderBeans(count: number): string {
     <!-- Methods Grid -->
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {methods.map((method, index) => (
-        <div
+        <a
+          href={`/metodos/${method.slug}`}
           class="group card-hover bg-espresso-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-cream-100/10
-                 hover:border-amber-warm/30"
+                 hover:border-amber-warm/30 block"
           data-aos="fade-up"
           data-aos-delay={String(index * 100)}
           data-aos-duration="800"
+          aria-label={`Ver guia de preparacion del metodo ${method.name}`}
         >
           <!-- Image -->
           <div class="relative h-56 overflow-hidden">
@@ -100,8 +47,8 @@ function renderBeans(count: number): string {
               alt={`Metodo de preparacion ${method.name}`}
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               loading="lazy"
-              width="600"
-              height="400"
+              width="800"
+              height="600"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/80 via-espresso-900/20 to-transparent"></div>
 
@@ -142,13 +89,21 @@ function renderBeans(count: number): string {
               {method.description}
             </p>
 
-            <!-- Difficulty -->
+            <!-- Difficulty + CTA -->
             <div class="flex items-center justify-between pt-4 border-t border-cream-100/10">
-              <span class="text-xs text-cream-200/50 uppercase tracking-wide">Dificultad</span>
-              <div class="flex gap-1 text-amber-warm" set:html={renderBeans(method.difficulty)} />
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-cream-200/50 uppercase tracking-wide">Dificultad</span>
+                <div class="flex gap-1 text-amber-warm" set:html={renderBeans(method.difficulty)} />
+              </div>
+              <span class="text-amber-warm text-sm font-semibold inline-flex items-center gap-1">
+                Ver guia
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </span>
             </div>
           </div>
-        </div>
+        </a>
       ))}
     </div>
 
