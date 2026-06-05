@@ -19,11 +19,19 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
   </head>
   <body class="antialiased">
+    <!-- Skip navigation link -->
+    <a href="#inicio" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-amber-warm focus:text-espresso-900 focus:px-4 focus:py-2 focus:rounded-md focus:font-semibold">
+      Saltar al contenido principal
+    </a>
+
     <!-- Preloader -->
-    <div class="preloader" id="preloader">
+    <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader-logo">OriCoffee</div>
     </div>
 
@@ -52,46 +60,42 @@ const {
 
       // Preloader
       window.addEventListener('load', function() {
-        const preloader = document.getElementById('preloader');
+        var preloader = document.getElementById('preloader');
         setTimeout(function() {
           preloader.classList.add('hidden');
-        }, 1200);
+        }, 600);
       });
 
       // Scroll to top
-      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      var scrollTopBtn = document.getElementById('scrollTopBtn');
       window.addEventListener('scroll', function() {
         if (window.scrollY > 600) {
           scrollTopBtn.classList.add('visible');
         } else {
           scrollTopBtn.classList.remove('visible');
         }
-      });
+      }, { passive: true });
 
       scrollTopBtn.addEventListener('click', function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Parallax effect for hero
+      // Parallax effect for hero (throttled with rAF)
+      var parallaxTicking = false;
       window.addEventListener('scroll', function() {
-        const parallaxElements = document.querySelectorAll('.parallax-bg');
-        parallaxElements.forEach(function(el) {
-          const speed = 0.5;
-          const yPos = -(window.scrollY * speed);
-          el.style.transform = 'translateY(' + yPos + 'px)';
-        });
-      });
-
-      // Smooth scroll for nav links
-      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
+        if (!parallaxTicking) {
+          requestAnimationFrame(function() {
+            var parallaxElements = document.querySelectorAll('.parallax-bg');
+            parallaxElements.forEach(function(el) {
+              var speed = 0.5;
+              var yPos = -(window.scrollY * speed);
+              el.style.transform = 'translateY(' + yPos + 'px)';
+            });
+            parallaxTicking = false;
+          });
+          parallaxTicking = true;
+        }
+      }, { passive: true });
     </script>
   </body>
 </html>

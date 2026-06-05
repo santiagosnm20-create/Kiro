@@ -9,6 +9,8 @@
       alt="Cafe OriCoffee"
       class="w-full h-full object-cover"
       loading="lazy"
+      width="1920"
+      height="1080"
     />
     <div class="absolute inset-0 bg-espresso-900/85 backdrop-blur-sm"></div>
   </div>
@@ -47,10 +49,11 @@
 
       <!-- Email Form -->
       <div data-aos="fade-up" data-aos-delay="200" class="mb-10">
-        <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
           <input
             type="email"
             placeholder="Tu correo electronico"
+            required
             class="flex-1 px-6 py-3.5 rounded-full bg-cream-50/10 border border-cream-100/20 text-cream-50
                    placeholder:text-cream-200/50 focus:outline-none focus:border-amber-warm focus:bg-cream-50/15
                    transition-all duration-300"
@@ -62,7 +65,8 @@
             Suscribirse
           </button>
         </form>
-        <p class="text-cream-200/40 text-xs mt-3">Sin spam, solo cafe. Cancela cuando quieras.</p>
+        <p id="newsletterConfirmation" class="text-amber-warm text-sm mt-3 hidden font-semibold">Gracias por suscribirte!</p>
+        <p id="newsletterDisclaimer" class="text-cream-200/40 text-xs mt-3">Sin spam, solo cafe. Cancela cuando quieras.</p>
       </div>
 
       <!-- Social Links -->
@@ -106,3 +110,15 @@
     </div>
   </div>
 </section>
+
+<script is:inline>
+  document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var form = this;
+    var confirmation = document.getElementById('newsletterConfirmation');
+    var disclaimer = document.getElementById('newsletterDisclaimer');
+    confirmation.classList.remove('hidden');
+    disclaimer.classList.add('hidden');
+    form.reset();
+  });
+</script>
