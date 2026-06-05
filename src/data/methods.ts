@@ -76,7 +76,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'El V60 fue creado por la empresa japonesa Hario en 2004. Su nombre viene de la "V" del cono y los 60 grados de su angulo. Rapidamente se convirtio en un icono del cafe de tercera ola en todo el mundo.',
-    recommendedFor: 'Cafes de origen unico con perfiles florales, citricos y afrutados, como nuestros lotes de Narino y Huila.',
+    recommendedFor: 'Cafes de origen unico con perfiles florales, citricos y afrutados, como el Sudan Rume, el Bourbon Sidra, el Gesha y nuestros lotes naturales.',
   },
   {
     slug: 'chemex',
@@ -120,7 +120,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'La Chemex fue inventada en 1941 por el quimico aleman Peter Schlumbohm, quien aplico principios de laboratorio al diseno. Su forma de reloj de arena en vidrio borosilicato es un clasico atemporal.',
-    recommendedFor: 'Cafes lavados, limpios y delicados con notas dulces, como nuestro Huila y Tolima Honey.',
+    recommendedFor: 'Cafes lavados, limpios y delicados con notas dulces, como nuestros lotes Honey y el Blend Bourbon.',
   },
   {
     slug: 'aeropress',
@@ -164,7 +164,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'La AeroPress fue inventada en 2005 por Alan Adler, ingeniero de Stanford y creador del frisbee Aerobie. Buscaba una sola taza rapida y sin amargor, y termino creando un fenomeno mundial.',
-    recommendedFor: 'Casi cualquier cafe; brilla con granos de cuerpo medio y notas a chocolate y caramelo como nuestro Cauca.',
+    recommendedFor: 'Casi cualquier cafe; brilla con granos de cuerpo medio y notas a chocolate y caramelo como nuestros lotes Honey y naturales.',
   },
   {
     slug: 'french-press',
@@ -208,7 +208,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'Aunque se popularizo en Francia, la primera patente del diseno moderno fue registrada por los italianos Attilio Calimani y Giulio Moneta en 1929. Hoy es uno de los metodos mas usados del mundo.',
-    recommendedFor: 'Cafes de cuerpo alto con notas a frutos secos, cacao y especias, como nuestro Sierra Nevada.',
+    recommendedFor: 'Cafes de cuerpo alto con notas a frutos secos, cacao y especias, como el Maragogype, el Regional Nueces y el Galleta Mantequilla.',
   },
   {
     slug: 'sifon',
@@ -252,7 +252,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'El sifon nacio en Europa en la decada de 1830 y fue perfeccionado en Japon, donde se elevo a un arte ceremonial. Hoy es protagonista de cafeterias de especialidad por su impacto visual.',
-    recommendedFor: 'Cafes complejos y aromaticos de alta puntuacion donde quieras apreciar cada matiz, como nuestras ediciones especiales.',
+    recommendedFor: 'Cafes complejos y aromaticos de alta puntuacion donde quieras apreciar cada matiz, como el Sudan Rume, el Bourbon Sidra y nuestros Gesha.',
   },
   {
     slug: 'cold-brew',
@@ -294,7 +294,7 @@ export const methods: BrewMethod[] = [
     ],
     history:
       'La extraccion en frio tiene raices en el cafe "kyoto" japones y en metodos tradicionales de varios paises. Se popularizo globalmente en la ultima decada como una alternativa refrescante y suave.',
-    recommendedFor: 'Cafes dulces y achocolatados de cuerpo medio-alto; nuestro lote descafeinado tambien funciona de maravilla.',
+    recommendedFor: 'Cafes dulces y achocolatados o de proceso innovador; nuestros lotes Maracuya y Galleta Mantequilla funcionan de maravilla en frio.',
   },
 ];
 

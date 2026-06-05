@@ -14,10 +14,10 @@ export function getStaticPaths() {
 
 const { method } = Astro.props;
 
-// Cafes que recomiendan este metodo
-const matchingCoffees = products.filter((p) =>
-  p.recommendedMethods.includes(method.slug)
-);
+// Cafes que recomiendan este metodo (maximo 6)
+const matchingCoffees = products
+  .filter((p) => p.recommendedMethods.includes(method.slug))
+  .slice(0, 6);
 
 function renderBeans(count: number): string {
   return '&#9749;'.repeat(count) + '<span class="opacity-30">' + '&#9749;'.repeat(5 - count) + '</span>';
@@ -218,8 +218,8 @@ const specs = [
               data-aos="fade-up"
               data-aos-delay={String(i * 100)}
             >
-              <div class="relative h-48 overflow-hidden bg-cream-100">
-                <img src={coffee.image} alt={`Cafe ${coffee.name}`} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" width="800" height="600" />
+              <div class="relative h-48 overflow-hidden flex items-center justify-center bg-gradient-to-br from-cream-100 to-cream-200/60 p-4">
+                <img src={coffee.image} alt={`Cafe ${coffee.name}`} class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" loading="lazy" width="400" height="500" />
                 <div class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-espresso-900 text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5">
                   <span>{coffee.flag}</span><span>{coffee.region}</span>
                 </div>

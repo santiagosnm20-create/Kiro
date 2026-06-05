@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
-import { products, getProduct } from '../../data/products';
+import { products } from '../../data/products';
 import { methods } from '../../data/methods';
 
 export function getStaticPaths() {
@@ -19,8 +19,11 @@ const brewMethods = methods.filter((m) =>
   product.recommendedMethods.includes(m.slug)
 );
 
-// Otros cafes
-const otherCoffees = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+// Otros cafes de la misma categoria (o cualquiera) para "tambien te puede gustar"
+const otherCoffees = products
+  .filter((p) => p.slug !== product.slug && p.category === product.category)
+  .concat(products.filter((p) => p.slug !== product.slug && p.category !== product.category))
+  .slice(0, 3);
 
 const specs = [
   { label: 'Origen', value: product.region },
@@ -39,11 +42,14 @@ const specs = [
   <Navbar />
 
   <!-- Hero del producto -->
-  <header class="relative pt-20 bg-espresso-900 overflow-hidden">
-    <div class="absolute inset-0 opacity-10">
-      <img src={product.heroImage} alt="" class="w-full h-full object-cover" loading="eager" width="1600" height="900" />
+  <header class="relative pt-24 pb-12 lg:pb-16 bg-espresso-900 overflow-hidden">
+    <!-- Decorative circles -->
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-20 right-10 w-72 h-72 border border-cream-100 rounded-full"></div>
+      <div class="absolute -bottom-20 -left-10 w-96 h-96 border border-cream-100 rounded-full"></div>
     </div>
-    <div class="container-custom mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-12 lg:py-16">
+
+    <div class="container-custom mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <a href="/#productos" class="inline-flex items-center gap-2 text-cream-200/80 hover:text-amber-warm transition-colors mb-8 text-sm" data-aos="fade-up">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -51,25 +57,19 @@ const specs = [
         Volver a la tienda
       </a>
 
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <!-- Imagen -->
-        <div class="relative" data-aos="fade-right">
-          <div class="rounded-2xl overflow-hidden shadow-2xl">
-            <img
-              src={product.image}
-              alt={`Cafe ${product.name}`}
-              class="w-full h-[420px] md:h-[480px] object-cover"
-              loading="eager"
-              width="800"
-              height="600"
-            />
-          </div>
-          {product.badge && (
-            <div class="absolute top-4 left-4 bg-forest-600 text-cream-50 text-sm font-bold px-4 py-1.5 rounded-full">
-              {product.badge}
-            </div>
-          )}
-          <div class="absolute -bottom-5 -right-5 bg-amber-warm text-espresso-900 rounded-2xl px-5 py-3 shadow-lg" data-aos="zoom-in" data-aos-delay="300">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- Packshot -->
+        <div class="relative flex items-center justify-center" data-aos="fade-right">
+          <div class="absolute w-64 h-64 md:w-80 md:h-80 bg-amber-warm/15 rounded-full blur-3xl"></div>
+          <img
+            src={product.image}
+            alt={`Cafe ${product.name} - Be Critical Coffee`}
+            class="relative h-[360px] md:h-[460px] w-auto object-contain drop-shadow-2xl animate-float-slow"
+            loading="eager"
+            width="500"
+            height="650"
+          />
+          <div class="absolute bottom-2 right-2 md:bottom-6 md:right-6 bg-amber-warm text-espresso-900 rounded-2xl px-5 py-3 shadow-lg" data-aos="zoom-in" data-aos-delay="300">
             <p class="text-xs uppercase tracking-wide font-semibold">Puntaje SCA</p>
             <p class="text-2xl font-heading font-bold">{product.scaScore}<span class="text-sm font-normal">/100</span></p>
           </div>
@@ -80,6 +80,9 @@ const specs = [
           <div class="flex items-center gap-2 mb-4">
             <span class="text-2xl">{product.flag}</span>
             <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em]">{product.region}</span>
+            {product.badge && (
+              <span class="ml-2 bg-forest-600 text-cream-50 text-xs font-bold px-3 py-1 rounded-full">{product.badge}</span>
+            )}
           </div>
           <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl text-cream-50 font-bold mb-4">{product.name}</h1>
           <p class="text-cream-200/80 text-lg leading-relaxed mb-6">{product.description}</p>
@@ -97,9 +100,8 @@ const specs = [
               <p class="text-4xl font-heading font-bold text-cream-50">{product.price}</p>
               <p class="text-cream-200/50 text-sm">{product.weight}</p>
             </div>
-            <button class="btn-primary" id="addToCartBtn">Anadir al carrito</button>
+            <a href="https://becriticalcoffee.com/producto/" target="_blank" rel="noopener" class="btn-primary" id="buyBtn">Comprar en Be Critical</a>
           </div>
-          <p id="cartConfirmation" class="text-amber-warm text-sm mt-4 hidden font-semibold">Producto anadido al carrito (demo).</p>
         </div>
       </div>
     </div>
@@ -119,15 +121,16 @@ const specs = [
     </div>
   </section>
 
-  <!-- Descripcion larga -->
+  <!-- Descripcion larga + perfil + presentaciones -->
   <section class="section-padding bg-cream-50">
     <div class="container-custom mx-auto">
       <div class="grid lg:grid-cols-3 gap-12">
         <div class="lg:col-span-2" data-aos="fade-up">
           <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">El cafe</span>
           <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-6">Historia en cada grano</h2>
-          <p class="text-espresso-700 text-lg leading-relaxed mb-6">{product.longDescription}</p>
-          <div class="bg-white rounded-xl p-6 border border-cream-200/50 shadow-sm">
+          <p class="text-espresso-700 text-lg leading-relaxed mb-8">{product.longDescription}</p>
+
+          <div class="bg-white rounded-xl p-6 border border-cream-200/50 shadow-sm mb-8">
             <div class="flex items-start gap-3">
               <svg class="w-6 h-6 text-amber-warm flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
@@ -138,6 +141,23 @@ const specs = [
               </div>
             </div>
           </div>
+
+          <!-- Presentaciones -->
+          <h3 class="font-heading text-2xl text-espresso-900 font-bold mb-4">Presentaciones y precios</h3>
+          <div class="bg-white rounded-xl border border-cream-200/50 shadow-sm overflow-hidden">
+            {product.sizes.map((size, i) => (
+              <div class={`flex items-center justify-between px-6 py-4 ${i % 2 === 0 ? 'bg-white' : 'bg-cream-100/40'}`}>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-amber-warm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
+                  <span class="text-espresso-800 font-medium">{size.weight}</span>
+                </div>
+                <span class="font-heading font-bold text-espresso-900">{size.price}</span>
+              </div>
+            ))}
+          </div>
+          <p class="text-espresso-400 text-xs mt-3">Precios oficiales de Be Critical Coffee en pesos colombianos (COP). Disponible en grano o molido.</p>
         </div>
 
         <!-- Perfil de sabor -->
@@ -157,10 +177,16 @@ const specs = [
                 </div>
               </div>
               <div class="pt-4 border-t border-cream-100/10 space-y-3 text-sm">
-                <div class="flex justify-between"><span class="text-cream-200/70">Acidez</span><span class="text-cream-50">{product.acidity}</span></div>
-                <div class="flex justify-between"><span class="text-cream-200/70">Cuerpo</span><span class="text-cream-50">{product.body}</span></div>
-                <div class="flex justify-between"><span class="text-cream-200/70">Proceso</span><span class="text-cream-50">{product.process}</span></div>
+                <div class="flex justify-between"><span class="text-cream-200/70">Acidez</span><span class="text-cream-50 text-right">{product.acidity}</span></div>
+                <div class="flex justify-between"><span class="text-cream-200/70">Cuerpo</span><span class="text-cream-50 text-right">{product.body}</span></div>
+                <div class="flex justify-between"><span class="text-cream-200/70">Proceso</span><span class="text-cream-50 text-right">{product.process}</span></div>
+                <div class="flex justify-between"><span class="text-cream-200/70">Variedad</span><span class="text-cream-50 text-right">{product.variety}</span></div>
+                <div class="flex justify-between"><span class="text-cream-200/70">Altitud</span><span class="text-cream-50 text-right">{product.altitude}</span></div>
                 <div class="flex justify-between"><span class="text-cream-200/70">Puntaje SCA</span><span class="text-amber-warm font-semibold">{product.scaScore}/100</span></div>
+              </div>
+              <div class="pt-4 border-t border-cream-100/10">
+                <p class="text-cream-200/60 text-xs leading-relaxed">Notas de cata</p>
+                <p class="text-cream-100 text-sm mt-1">{product.notes}</p>
               </div>
             </div>
           </div>
@@ -176,7 +202,7 @@ const specs = [
         <div class="text-center mb-14" data-aos="fade-up">
           <span class="text-amber-warm font-body text-sm uppercase tracking-[0.2em] mb-3 block">Como prepararlo</span>
           <h2 class="font-heading text-3xl md:text-4xl text-espresso-900 font-bold mb-4">Metodos recomendados</h2>
-          <p class="text-espresso-600 max-w-2xl mx-auto">Estos metodos de filtrado resaltan al maximo las cualidades de este cafe. Haz clic para ver la guia completa.</p>
+          <p class="text-espresso-600 max-w-2xl mx-auto">Estos metodos de filtrado resaltan al maximo las cualidades de este cafe. Haz clic para ver la guia completa paso a paso.</p>
           <div class="w-24 h-1 bg-amber-warm mx-auto rounded-full mt-6"></div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -218,8 +244,8 @@ const specs = [
       <div class="grid sm:grid-cols-3 gap-8">
         {otherCoffees.map((coffee, i) => (
           <a href={`/cafes/${coffee.slug}`} class="group card-hover bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl border border-cream-200/50 block" data-aos="fade-up" data-aos-delay={String(i * 100)}>
-            <div class="relative h-44 overflow-hidden bg-cream-100">
-              <img src={coffee.image} alt={`Cafe ${coffee.name}`} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" width="800" height="600" />
+            <div class="relative h-52 overflow-hidden flex items-center justify-center bg-gradient-to-br from-cream-100 to-cream-200/60 p-4">
+              <img src={coffee.image} alt={`Cafe ${coffee.name}`} class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" loading="lazy" width="400" height="500" />
             </div>
             <div class="p-5">
               <h3 class="font-heading text-lg text-espresso-900 font-semibold mb-1 group-hover:text-amber-dark transition-colors">{coffee.name}</h3>
@@ -233,14 +259,4 @@ const specs = [
   </section>
 
   <Footer />
-
-  <script is:inline>
-    var addBtn = document.getElementById('addToCartBtn');
-    if (addBtn) {
-      addBtn.addEventListener('click', function () {
-        var conf = document.getElementById('cartConfirmation');
-        if (conf) conf.classList.remove('hidden');
-      });
-    }
-  </script>
 </Layout>
