@@ -1,0 +1,40 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete OriCoffee professional website - a world-class, stunning single-page site about coffee and brewing/filter methods. Built with Astro, Tailwind CSS, professional animations (AOS + custom CSS), and high-quality Unsplash images. The site is in Spanish and features earth-tone coffee color palette.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1 - Project scaffolding: Initialize an Astro project in /projects/sandbox/Kiro with npm. Install dependencies: astro, tailwindcss, @astrojs/tailwind, aos (animate on scroll library). Create astro.config.mjs with tailwind integration. Create tailwind.config.mjs with a custom coffee color palette (espresso browns, cream, warm amber, dark roast). Create src/styles/global.css with Tailwind directives and custom animation keyframes (fadeIn, slideUp, slideIn, float, parallax). Import Google Fonts: Playfair Display (headings) and Inter or Lato (body).",
+    "Step 2 - Layout and Navbar: Create src/layouts/Layout.astro with HTML boilerplate, meta tags, AOS initialization script, smooth scroll behavior, and global styles. Create src/components/Navbar.astro - a fixed transparent navbar that becomes solid on scroll with the OriCoffee logo/brand name, navigation links (Inicio, Nosotros, Metodos, Productos, Contacto), and a mobile hamburger menu with smooth animations.",
+    "Step 3 - Hero Section: Create src/components/Hero.astro - a full-viewport hero with a stunning coffee background image from Unsplash (use https://images.unsplash.com/photo-1447933601403-56dc2df6e296?w=1920 or similar high-quality coffee image). Include parallax scrolling effect on the background. Add the OriCoffee brand name in large Playfair Display typography, a compelling Spanish tagline about artisanal coffee and filter methods, and a CTA button with hover animation. Add a subtle scroll-down indicator animation at the bottom.",
+    "Step 4 - About Section: Create src/components/About.astro - 'Sobre Nosotros' section with a split layout: left side has an image of coffee beans/roasting (Unsplash), right side has text about OriCoffee's passion for specialty coffee and filter brewing. Include AOS fade-in animations on scroll. Add decorative coffee-themed elements (small coffee bean SVG illustrations or decorative lines).",
+    "Step 5 - Brewing Methods Section (MAIN FOCUS): Create src/components/BrewingMethods.astro - the centerpiece of the site. A visually stunning section showcasing 6 filter/brewing methods: V60 (Pour Over), Chemex, AeroPress, French Press, Siphon, and Cold Brew. Each method gets a card with: a high-quality Unsplash image, the method name, brewing time, grind size, a brief description in Spanish, and a difficulty rating (1-5 coffee beans). Cards should have elegant hover effects (scale, shadow, reveal more info). Use a grid layout with staggered AOS animations. Add a section intro explaining OriCoffee's philosophy about manual brewing methods.",
+    "Step 6 - Products/Shop Section: Create src/components/Products.astro - a product showcase section featuring 4-6 premium coffee products (single origin beans from different regions). Each product card has: a coffee bag/product image (Unsplash), product name, origin country, tasting notes, roast level indicator, and a 'Ver Mas' button. Use a responsive grid with hover animations. Add a background pattern or texture for visual interest.",
+    "Step 7 - Testimonials Section: Create src/components/Testimonials.astro - a section with 3 customer testimonials in Spanish with star ratings, customer names, and subtle quote styling. Use AOS animations for entrance effects.",
+    "Step 8 - Newsletter/Contact Section: Create src/components/Newsletter.astro - a visually appealing email signup section with a warm background image, compelling copy in Spanish about joining the OriCoffee community, an email input field with a styled submit button, and social media icon links (Instagram, Facebook, Twitter/X). Add subtle floating coffee bean animations in the background.",
+    "Step 9 - Footer: Create src/components/Footer.astro - a professional footer with the OriCoffee brand, navigation links, social media links, contact info, and copyright. Use the dark espresso color as background with cream text.",
+    "Step 10 - Main Page Assembly: Create src/pages/index.astro that imports Layout and all section components in order: Navbar, Hero, About, BrewingMethods, Products, Testimonials, Newsletter, Footer. Ensure smooth section transitions with proper spacing.",
+    "Step 11 - Advanced Animations and Polish: Add a custom loading screen/preloader animation that shows the OriCoffee logo before revealing the page. Add smooth scroll behavior for navigation links. Add a scroll-to-top button that appears after scrolling down. Add cursor-following effects or subtle particle animations in the hero. Ensure all AOS animations are properly configured with appropriate delays and offsets. Add CSS transitions for all interactive elements.",
+    "Step 12 - Responsive Design: Ensure all sections are fully responsive across mobile (320px+), tablet (768px+), and desktop (1024px+). Test the navbar mobile menu, grid layouts, font sizes, and spacing. Make images responsive with proper aspect ratios. Ensure touch-friendly interactions on mobile."
+  ],
+  "acceptance_criteria": [
+    "Running 'npm run build' completes successfully with no errors",
+    "The dist/ directory contains a complete built site with index.html",
+    "The site includes all sections: Navbar, Hero, About, Brewing Methods (6 methods), Products, Testimonials, Newsletter, Footer",
+    "All text content is in Spanish",
+    "The site uses professional typography (Playfair Display + body font)",
+    "The color palette uses earth tones and coffee colors consistently",
+    "AOS scroll animations are configured on multiple elements",
+    "The brewing methods section showcases at least 6 different filter methods with images",
+    "The navbar is fixed and has a mobile hamburger menu",
+    "All images use Unsplash URLs for high-quality photography",
+    "The site is responsive with proper mobile/tablet/desktop layouts"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/Kiro && npm install' to install all dependencies",
+    "Run 'cd /projects/sandbox/Kiro && npm run build' to verify the build completes without errors",
+    "Verify dist/index.html exists and contains the expected HTML structure"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

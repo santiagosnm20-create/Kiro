@@ -1,0 +1,75 @@
+---
+---
+
+<section id="inicio" class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+  <!-- Parallax Background -->
+  <div class="parallax-bg absolute inset-0 w-full h-[120%] -top-[10%]">
+    <img
+      src="https://images.unsplash.com/photo-1447933601403-56dc2df6e296?w=1920&q=80"
+      alt="Cafe de especialidad OriCoffee"
+      class="w-full h-full object-cover"
+      loading="eager"
+    />
+  </div>
+
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-espresso-900/70 via-espresso-900/50 to-espresso-900/80"></div>
+
+  <!-- Floating decorative elements -->
+  <div class="absolute top-20 left-10 w-20 h-20 opacity-10 animate-float">
+    <svg viewBox="0 0 100 100" class="w-full h-full text-amber-warm" fill="currentColor">
+      <ellipse cx="50" cy="50" rx="30" ry="45" transform="rotate(-30 50 50)"/>
+    </svg>
+  </div>
+  <div class="absolute bottom-32 right-16 w-16 h-16 opacity-10 animate-float-slow">
+    <svg viewBox="0 0 100 100" class="w-full h-full text-cream-100" fill="currentColor">
+      <ellipse cx="50" cy="50" rx="30" ry="45" transform="rotate(20 50 50)"/>
+    </svg>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+    <div data-aos="fade-down" data-aos-delay="300" data-aos-duration="1000">
+      <p class="text-amber-warm font-body text-sm md:text-base uppercase tracking-[0.3em] mb-4">
+        Cafe de Especialidad
+      </p>
+    </div>
+
+    <h1
+      data-aos="fade-up"
+      data-aos-delay="500"
+      data-aos-duration="1200"
+      class="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-cream-50 font-bold leading-tight mb-6"
+    >
+      OriCoffee
+    </h1>
+
+    <div data-aos="fade-up" data-aos-delay="800" data-aos-duration="1000">
+      <p class="text-cream-200 text-lg md:text-xl lg:text-2xl font-light max-w-2xl mx-auto mb-4 leading-relaxed">
+        El arte del cafe filtrado, perfeccionado en cada taza.
+      </p>
+      <p class="text-cream-300/70 text-sm md:text-base max-w-xl mx-auto mb-10">
+        Descubre metodos artesanales de preparacion que transforman granos excepcionales en experiencias inolvidables.
+      </p>
+    </div>
+
+    <div data-aos="fade-up" data-aos-delay="1100" data-aos-duration="800" class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="#metodos" class="btn-primary text-base">
+        Explorar Metodos
+      </a>
+      <a href="#nosotros" class="btn-secondary text-base">
+        Nuestra Historia
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-slow" data-aos="fade-up" data-aos-delay="1500">
+    <div class="flex flex-col items-center gap-2">
+      <span class="text-cream-100/60 text-xs uppercase tracking-widest">Descubre</span>
+      <svg class="w-5 h-5 text-cream-100/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </div>
+  </div>
+</section>
